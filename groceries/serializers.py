@@ -7,7 +7,7 @@ class ItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Item
-        fields = ("id", "name",)
+        fields = ("id", "name", "on_list")
         read_only_fields = ("id",)
 
 

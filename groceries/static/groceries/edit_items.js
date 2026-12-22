@@ -4,7 +4,7 @@ $(function () {
 });
 
 function openCreateModal() {
-  $("#modal-background").css("display", "flex");  // show modal
+  $("#modal-background").css("display", "flex"); // show modal
   // insert edit template into it
   let $template = $("#edit-template").contents().clone();
   $template.appendTo($("#modal"));
@@ -13,13 +13,16 @@ function openCreateModal() {
 
 function createItem() {
   const $editInput = $("#edit-input");
-  
+
   $.ajax({
     type: "POST",
     url: $editInput.attr("x-url"),
-    data: { name:  $editInput.val() },
+    data: {
+      name: $editInput.val(),
+      on_list: $("#add-to-list-checkbox").is(":checked"),
+    },
     success: () => {
       $editInput.val("").focus();
-    }
+    },
   });
 }
