@@ -10,7 +10,6 @@ function openAddModal() {
   $("#modal-background").css("display", "flex");
   // copy edit template into it
   let $template = $("#add-template").contents();
-  $template.attr("id", "edit");
   $template.appendTo($("#modal"));
   // attach onInput event handler to the input field
   $template.find("#add-input").on("input", getGroceries).focus();

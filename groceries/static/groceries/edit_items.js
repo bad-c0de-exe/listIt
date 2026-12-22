@@ -5,7 +5,6 @@ $(function () {
 
 function openCreateModal() {
   $("#modal-background").css("display", "flex");  // show modal
-
   // insert edit template into it
   let $template = $("#edit-template").contents();
   $template.appendTo($("#modal"));
