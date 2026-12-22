@@ -50,28 +50,9 @@ function setItemOnList(e, item) {
     success: (item) => {
       renderItem(item); // append item to list
       // reset the search
-      clearSelection();
+      $("#add-input").val("");
+      $("#item-options").empty();
       $("#add-input").focus();
     },
   });
 }
-
-function clearSelection() {
-  $("#add-input").val("");
-  $("#item-options").empty();
-}
-
-// function renderGroceriesList() {
-//     $groceriesList = $("#groceries-list");
-//     $.ajax({
-//         type: "GET",
-//         url: $("#get_listed_groceries_url").val(),
-//         success: (items) => {
-//             // re-populate groceries list
-//             $groceriesList.empty();
-//             items.forEach(item => {
-//                 $groceriesList.append($(`<li href="/" class="active">${item.name}</li>`))
-//             });
-//         }
-//     });
-// }
