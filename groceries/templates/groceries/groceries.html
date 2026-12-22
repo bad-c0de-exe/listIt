@@ -59,17 +59,17 @@
   <div class="center-middle flex-column">
     <input 
       id="edit-input" 
-      x-url="{% url 'groceries:items-detail' pk=0 %}"
-      x-pkPlaceholder="0"
+      x-url="{% url 'groceries:items-list' %}"
     >
     <div id="add-to-list-checkbox-wrapper">
       <input 
-        id="add-to-list-checkbox" 
+        id="add-to-list-checkbox"
         type="checkbox" 
         checked
       >
-      <p>Einkaufsliste hinzufügen</p>
+      <p>Auf aktuelle Liste</p>
     </div>
+    <button id="create-btn">Hinzufügen</button>
   </div>
 </template>
 {% endblock %}

@@ -8,4 +8,18 @@ function openCreateModal() {
   // insert edit template into it
   let $template = $("#edit-template").contents().clone();
   $template.appendTo($("#modal"));
+  $("#create-btn").on("click", createItem);
+}
+
+function createItem() {
+  const $editInput = $("#edit-input");
+  
+  $.ajax({
+    type: "POST",
+    url: $editInput.attr("x-url"),
+    data: { name:  $editInput.val() },
+    success: () => {
+      $editInput.val("").focus();
+    }
+  });
 }
