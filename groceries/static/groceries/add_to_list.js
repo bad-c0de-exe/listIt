@@ -49,10 +49,20 @@ function setItemOnList(e, item) {
     url: urlTemplate.replace($input.attr("x-pkPlaceholder"), item.id),
     success: (item) => {
       renderItem(item); // append item to list
+
       // reset the search
       $("#add-input").val("");
       $("#item-options").empty();
       $("#add-input").focus();
+
+      // TODO: cls-btn callback, below into own fun
+      // add success message
+      let $message = $("#message-template").contents().clone();
+      $message.appendTo($(".messages"));
+
+      $($message).addClass("success")
+      $(".message-icon").addClass("fa-regular fa-circle-check");
+      $(".messages").show();
     },
   });
 }

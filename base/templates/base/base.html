@@ -10,13 +10,14 @@
     <script src="{% static 'libs/js/jquery-4.0.0.min.js' %}"></script> 
 
     <link rel="stylesheet" href="{% static 'base/css/base.css' %}">
-    <script src="{% static 'base/js/modal.js' %}"></script>
-    
     <link rel="stylesheet" href="{% static 'base/css/modal.css' %}">
+    <script src="{% static 'base/js/modal.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'base/css/messages.css' %}">
 
     <title>ListIt</title>
   </head>
   <body>
+    <ul class="messages" style="display: none;"></ul>
     <main class="main-container">
       {% block main %}{% endblock %}
     </main>    
@@ -25,3 +26,11 @@
     </footer>
   </body>
 </html>
+
+<template id="message-template">
+  <li class="message">
+    <i class="fa-regular fa-circle-xmark message-close"></i>
+    <i class="message-icon"></i>
+    <p>Produkt wurde der Liste hinzugefügt.</p>
+  </li>
+</template>
