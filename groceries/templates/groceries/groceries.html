@@ -30,15 +30,23 @@
 </div>
 
 <template id="add-template">
-  <div class="center-middle flex-column">
-    <input
-      id="select_item_url"
-      hidden
-      value="{% url 'groceries:items-put-on-list' pk=0 %}"
-      x-pkPlaceholder="0"
-    >
-    <input id="add-input" x-url="{% url 'groceries:items-selectable' %}">
-    <div id="item-options" class="flex-column"></div>
+  <div class="modal-wrapper__headered">
+    <h1 class="modal-header">Hinzufügen</h1>
+    <div class="center-middle flex-column">
+      <input
+        id="select_item_url"
+        hidden
+        value="{% url 'groceries:items-put-on-list' pk=0 %}"
+        x-pkPlaceholder="0"
+      >
+      <input 
+        id="add-input" 
+        x-url="{% url 'groceries:items-selectable' %}" 
+        class="my-input"
+        placeholder="Suche ein Produkt..."
+      >
+      <div id="item-options" class="flex-column"></div>
+    </div>
   </div>
 </template>
 
@@ -56,20 +64,24 @@
 </template>
 
 <template id="edit-template">
-  <div class="center-middle flex-column">
-    <input 
-      id="edit-input" 
-      x-url="{% url 'groceries:items-list' %}"
-    >
-    <div id="add-to-list-checkbox-wrapper">
+  <div class="modal-wrapper__headered">
+    <h1 class="modal-header">Produkt erstellen</h1>
+    <div class="center-middle flex-column edit--gap">
       <input 
-        id="add-to-list-checkbox"
-        type="checkbox" 
-        checked
+        id="edit-input" 
+        x-url="{% url 'groceries:items-list' %}"
+        class="my-input"
+        placeholder="Produktname..."
       >
-      <p>Auf aktuelle Liste</p>
+      <div id="add-to-list-checkbox-wrapper">
+        <input 
+          id="add-to-list-checkbox"
+          type="checkbox" 
+          checked
+        >Auf aktuelle Liste
+      </div>
     </div>
-    <button id="create-btn">Hinzufügen</button>
+    <button id="create-btn" class="modal-text-btn">Erstellen</button>
   </div>
 </template>
 {% endblock %}

@@ -1,5 +1,6 @@
 :root {
-  --list-color: #f8f88a;
+  --list-color: #fae586;
+  --item-size: 1.3rem;
 }
 
 .page {
@@ -14,17 +15,17 @@
     display: flex;
     flex-direction: column;
     gap: 3rem;
-    margin: 1.5rem auto;
+    margin: 0.5rem auto 1rem auto;
     background-color: var(--list-color);
-    height: 80%;
-    width: 70%;
+    height: 100%;
+    width: 85%;
     padding: 2rem;
 }
 
 #groceries-list {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.8rem;
     list-style: circle;
     list-style-position: inside;
 }
@@ -59,13 +60,28 @@
     display: flex;
     justify-content: space-between;
     width: 100%;
+    font-size: var(--item-size);
 }
 
 .delete-icon-btn {
     background-color: var(--list-color);
+    font-size: var(--item-size);
 }
 
 #add-to-list-checkbox-wrapper {
     display: flex;
     gap: 0.5rem;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.edit--gap {
+    gap: 0.7rem;
+}
+
+@media only screen and (max-height: 500px) {
+  .edit--gap {
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+  }
 }
